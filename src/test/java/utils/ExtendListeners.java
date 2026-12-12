@@ -1,0 +1,76 @@
+package utils;
+
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.reporter.ExtentReporter;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
+import org.testng.ISuite;
+import org.testng.ISuiteListener;
+import org.testng.ITestListener;
+import org.testng.ITestResult;
+import Test.Base;
+
+import java.util.Date;
+
+public class ExtendListeners implements ITestListener, ISuiteListener {
+    ExtendReportManger reportManager;
+    public ExtentSparkReporter htmlReporter;
+    public ExtentReports extent;
+    private ExtentTest test;
+    private boolean launchedUrlLogged;
+
+    private ThreadLocal<ExtentTest> threadLocalTest = new ThreadLocal<>();
+
+    public void onStart(ISuite suite) {
+        launchedUrlLogged = false;
+        intializeReport();
+        getExtent();
+    }
+
+    public void onFinish(ISuite suite) {
+        if (extent != null) {
+            extent.flush();
+        }
+    }
+    public void intializeReport() {
+        // Implementation for initializing the report
+        reportManager = new ExtendReportManger();
+        Date date = new Date();
+        htmlReporter = reportManager.setUpReport(System.getProperty("user.dir") + "\\reports\\Test-Report+" + date.toString().replace(" ", "-").replace(":", "-") + date.getTime() + ".html");
+
+
+    }
+
+    public ExtentReports getExtent() {
+        extent = new ExtentReports();
+        extent.attachReporter(htmlReporter);
+        return extent;
+    }
+    public void onTestStart(ITestResult result) {
+        test =extent.createTest("Test started: " + result.getName());
+        threadLocalTest.set(test);
+        getTest().info("Test started: " + result.getName());
+
+        Object instance = result.getInstance();
+        if (!launchedUrlLogged && instance instanceof Base base && base.getPage() != null) {
+            test.info("Launched URL: " + base.getPage().url());
+            launchedUrlLogged = true;
+        }
+    }
+    public void onTestSuccess(ITestResult result) {
+        getTest().pass("Test passed: "+result.getName());
+        System.out.println("Test passed: " + result.getName());
+    }
+    public void onTestFailure(ITestResult result) {
+        getTest().fail(result.getThrowable());
+        System.out.println("Test failed: " + result.getName());
+    }
+    public void onTestSkipped(ITestResult result) {
+        getTest().skip("Test Skipped: "+result.getName());
+        System.out.println("Test skipped: " + result.getName());
+    }
+
+    public ExtentTest getTest() {
+        return threadLocalTest.get();
+    }
+}

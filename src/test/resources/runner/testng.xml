@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="ParallelSuite" parallel="classes" thread-count="3">
+    <test name="ParallelBrowserTests">
+        <classes>
+            <class name="Test.CreateUser"/>
+        </classes>
+    </test>
+       <test name="AdminSearchTests">
+        <classes>
+            <class name="Test.AdminSerach"/>
+        </classes>
+    </test>
+</suite>
