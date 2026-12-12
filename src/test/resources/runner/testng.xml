@@ -5,10 +5,6 @@
     <test name="ParallelBrowserTests">
         <classes>
             <class name="Test.CreateUser"/>
-        </classes>
-    </test>
-       <test name="AdminSearchTests">
-        <classes>
             <class name="Test.AdminSerach"/>
         </classes>
     </test>
