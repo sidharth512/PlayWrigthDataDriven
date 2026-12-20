@@ -16,6 +16,7 @@ public class CreateUser extends Base {
         methods = new UtiliMethods(getPage(), getlocator);
     }
 
+  //  @Test(dependsOnMethods = {"setUpMethods"})
     @Test
     public void validateloginPage() {
 
@@ -37,4 +38,3 @@ public class CreateUser extends Base {
         methods.fileUpload("Addphoto", "C:\\Users\\User 1\\Downloads\\Test.png", "File Upload");
     }
 }
-

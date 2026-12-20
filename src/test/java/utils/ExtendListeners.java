@@ -8,7 +8,9 @@ import org.testng.ISuite;
 import org.testng.ISuiteListener;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
+import org.testng.Reporter;
 import Test.Base;
+import org.testng.annotations.BeforeSuite;
 
 import java.util.Date;
 
@@ -16,11 +18,11 @@ public class ExtendListeners implements ITestListener, ISuiteListener {
     ExtendReportManger reportManager;
     public ExtentSparkReporter htmlReporter;
     public ExtentReports extent;
-    private ExtentTest test;
     private boolean launchedUrlLogged;
 
-    private ThreadLocal<ExtentTest> threadLocalTest = new ThreadLocal<>();
+    private final static ThreadLocal<ExtentTest> threadLocalTest = new ThreadLocal<>();
 
+    @BeforeSuite
     public void onStart(ISuite suite) {
         launchedUrlLogged = false;
         intializeReport();
@@ -47,7 +49,7 @@ public class ExtendListeners implements ITestListener, ISuiteListener {
         return extent;
     }
     public void onTestStart(ITestResult result) {
-        test =extent.createTest("Test started: " + result.getName());
+        ExtentTest test =extent.createTest("Test started: " + result.getName());
         threadLocalTest.set(test);
         getTest().info("Test started: " + result.getName());
 
@@ -70,7 +72,7 @@ public class ExtendListeners implements ITestListener, ISuiteListener {
         System.out.println("Test skipped: " + result.getName());
     }
 
-    public ExtentTest getTest() {
+    public static ExtentTest getTest() {
         return threadLocalTest.get();
     }
 }

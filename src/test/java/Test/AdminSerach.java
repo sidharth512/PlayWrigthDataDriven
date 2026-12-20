@@ -6,16 +6,19 @@ import org.testng.annotations.Test;
 
 
 @Listeners(utils.ExtendListeners.class)
+
 public class AdminSerach extends Base {
 
 public UtiliMethods methods;
 
-   @BeforeClass
+
+    @BeforeClass
     public void setUpMethods() {
         methods = new UtiliMethods(getPage(), getlocator);
     }
 
-    @Test
+ //   @Test(dependsOnMethods = {"setUpMethods"})
+ @Test
     public void validateloginPage() {
 
         methods.isElementPresent("loginText");
