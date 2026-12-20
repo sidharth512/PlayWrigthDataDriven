@@ -41,22 +41,22 @@ public class UtiliMethods {
                     new SimpleDateFormat("dd_MM_yyyy_HH_mm_ss_SSS")
                             .format(new Date());
 
-            // Keep screenshots inside the reports directory
-            Path screenshotDir =
-                    Paths.get(System.getProperty("user.dir"),
-                            "reports", "screenshots");
-
-            Files.createDirectories(screenshotDir);
+//            // Keep screenshots inside the reports directory
+//            Path screenshotDir =
+//                    Paths.get(System.getProperty("user.dir"),
+//                            "reports", "screenshots");
+//
+//            Files.createDirectories(screenshotDir);
 
             String fileName = "screenshot_"
                     + formattedDate + "_"
                     + Thread.currentThread().getId() + ".png";
 
-            Path screenshotPath = screenshotDir.resolve(fileName);
+           // Path screenshotPath = screenshotDir.resolve(fileName);
 
             page.screenshot(
                     new Page.ScreenshotOptions()
-                            .setPath(screenshotPath)
+                            .setPath(Paths.get(System.getProperty("user.dir"), "reports", "screenshots/", fileName))
                             .setFullPage(true)
             );
 
@@ -80,12 +80,15 @@ public class UtiliMethods {
 
             if (screenshotPath != null) {
 
+
                 test.pass(
                         message,
                         MediaEntityBuilder
                                 .createScreenCaptureFromPath(screenshotPath)
                                 .build()
                 );
+
+
 
             } else {
 
