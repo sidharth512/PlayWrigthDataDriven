@@ -12,6 +12,7 @@ import org.testng.Reporter;
 import Test.Base;
 import org.testng.annotations.BeforeSuite;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class ExtendListeners implements ITestListener, ISuiteListener {
@@ -37,8 +38,10 @@ public class ExtendListeners implements ITestListener, ISuiteListener {
     public void intializeReport() {
         // Implementation for initializing the report
         reportManager = new ExtendReportManger();
+        SimpleDateFormat sdf = new SimpleDateFormat("dd_MM_yyyy_HH_mm");
         Date date = new Date();
-        htmlReporter = reportManager.setUpReport(System.getProperty("user.dir") + "\\reports\\Test-Report+" + date.toString().replace(" ", "-").replace(":", "-") + date.getTime() + ".html");
+        String formattedDate = sdf.format(date);
+        htmlReporter = reportManager.setUpReport(System.getProperty("user.dir") + "\\reports\\Test-Report+" + formattedDate + ".html");
 
 
     }
