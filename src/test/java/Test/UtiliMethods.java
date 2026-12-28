@@ -50,6 +50,7 @@ public class UtiliMethods {
 
             String fileName="Screenshot_"+formattedDate+"" +
                     "_"+Thread.currentThread().getId()+".png";
+//            Path screenshotPath = screenshotDir.(fileName);
 
             page.screenshot(
                     new Page.ScreenshotOptions()
