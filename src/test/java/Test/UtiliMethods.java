@@ -3,17 +3,16 @@ package Test;
 import com.aventstack.extentreports.MediaEntityBuilder;
 import com.microsoft.playwright.FileChooser;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.TimeoutError;
+import com.microsoft.playwright.options.LoadState;
 import com.aventstack.extentreports.ExtentTest;
 import utils.ExtendListeners;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.Objects;
 import java.util.Properties;
-import java.util.logging.SimpleFormatter;
 
 public class UtiliMethods {
 
@@ -50,8 +49,21 @@ public class UtiliMethods {
 
             String fileName="Screenshot_"+formattedDate+"" +
                     "_"+Thread.currentThread().getId()+".png";
-//            Path screenshotPath = screenshotDir.(fileName);
 
+            // ### if the directory does not exist, create it
+            Path screenshotDir = Paths.get(System.getProperty("user.dir"), "reports", "screenshots");
+            Files.createDirectories(screenshotDir);
+            // ### waiting for the page to reach network idle state before taking screenshot
+
+            try {
+                page.waitForLoadState(
+                        LoadState.NETWORKIDLE,
+                        new Page.WaitForLoadStateOptions().setTimeout(5000)
+                );
+            } catch (TimeoutError e) {
+                System.out.println("Page did not reach network idle before screenshot: " + e.getMessage());
+            }
+            // ### taking the screenshot and saving it to the specified path
             page.screenshot(
                     new Page.ScreenshotOptions()
                             .setPath(Paths.get(System.getProperty("user.dir"), "reports", "screenshots/", fileName))
