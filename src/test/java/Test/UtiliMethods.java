@@ -33,13 +33,12 @@ public class UtiliMethods {
         return ExtendListeners.getTest();
     }
     // Take Screenshot
-    public String TakeScreenshot() {
+    public  String TakeScreenshot() {
 
         try {
 
-            String formattedDate =
-                    new SimpleDateFormat("dd_MM_yyyy_HH_mm_ss_SSS")
-                            .format(new Date());
+            Date D=new Date();
+            String formattedDate= D.toString().replace(":", "_").replace(" ", "_");
 
 //            // Keep screenshots inside the reports directory
 //            Path screenshotDir =
@@ -48,11 +47,9 @@ public class UtiliMethods {
 //
 //            Files.createDirectories(screenshotDir);
 
-            String fileName = "screenshot_"
-                    + formattedDate + "_"
-                    + Thread.currentThread().getId() + ".png";
 
-           // Path screenshotPath = screenshotDir.resolve(fileName);
+            String fileName="Screenshot_"+formattedDate+"" +
+                    "_"+Thread.currentThread().getId()+".png";
 
             page.screenshot(
                     new Page.ScreenshotOptions()
