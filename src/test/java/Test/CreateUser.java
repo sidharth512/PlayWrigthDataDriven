@@ -33,8 +33,13 @@ public class CreateUser extends Base {
     @Test(dependsOnMethods = {"login"})
     public void uploadFile() {
         methods.clickElement("Buzz", "Buzz");
-        methods.clickElement("shareButton", "Share Button");
+        methods.clickElement("sharePhotos", "Share Photos");
   //      methods.clickElement("Addphoto", "Add Photo");
         methods.fileUpload("Addphoto", "C:\\Users\\User 1\\Downloads\\Test.png", "File Upload");
+    }
+
+    @Test(dependsOnMethods = "uploadFile")
+    public void validateShareButton() {
+        methods.isElementPresent("ShareButton");
     }
 }

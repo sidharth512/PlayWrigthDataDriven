@@ -15,6 +15,9 @@ import java.util.Properties;
 
 public class Base {
 
+    private static final int VIEWPORT_WIDTH = 1920;
+    private static final int VIEWPORT_HEIGHT = 1080;
+
     private Browser br;
     public Properties getlocator;
     public Properties pr;
@@ -81,7 +84,8 @@ public class Base {
     }
 
     public void launchUrl(String url) {
-        page = getBrowser().newContext().newPage();
+        page = getBrowser().newContext(new Browser.NewContextOptions()
+                .setViewportSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT)).newPage();
         threadLocalPage.set(page);
         getPage().navigate(url);
     }

@@ -12,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Date;
+import java.util.List;
 import java.util.Properties;
 
 public class UtiliMethods {
@@ -55,19 +56,13 @@ public class UtiliMethods {
             Files.createDirectories(screenshotDir);
             // ### waiting for the page to reach network idle state before taking screenshot
 
-            try {
-                page.waitForLoadState(
-                        LoadState.NETWORKIDLE,
-                        new Page.WaitForLoadStateOptions().setTimeout(5000)
-                );
-            } catch (TimeoutError e) {
-                System.out.println("Page did not reach network idle before screenshot: " + e.getMessage());
-            }
+            pageLoadWait();
             // ### taking the screenshot and saving it to the specified path
+
             page.screenshot(
                     new Page.ScreenshotOptions()
                             .setPath(Paths.get(System.getProperty("user.dir"), "reports", "screenshots/", fileName))
-                            .setFullPage(true)
+                            .setFullPage(false)
             );
 
             // Return relative path for Extent Report
@@ -80,6 +75,26 @@ public class UtiliMethods {
             );
 
             return null;
+        }
+    }
+    public void pageLoadWait(){
+        try {
+            page.waitForLoadState(
+                    LoadState.NETWORKIDLE,
+                    new Page.WaitForLoadStateOptions().setTimeout(5000)
+            );
+        } catch (TimeoutError e) {
+            System.out.println("Page did not reach network idle state: " + e.getMessage());
+        }
+    }
+
+    public void waitForElement(String key) {
+        String selector = getlocator.getProperty(key);
+        try {
+            page.waitForSelector(selector, new Page.WaitForSelectorOptions().setTimeout(5000));
+            System.out.println("Element is present: " + key);
+        } catch (TimeoutError e) {
+            System.out.println("Element not found within timeout: " + key);
         }
     }
     private void logPass(ExtentTest test, String message) {
@@ -161,6 +176,7 @@ public class UtiliMethods {
     public void clickElement(String key, String elementName) {
         ExtentTest test = currentTest();
         try {
+            waitForElement(key);
             //get the selector from the properties file using the key
             String selector = getlocator.getProperty(key);
             //click on the element using the selector
@@ -179,6 +195,7 @@ public class UtiliMethods {
     public void EnterText(String key, String text, String elementName) {
         ExtentTest test = currentTest();
         try {
+            waitForElement(key);
             //get the selector from the properties file using the key
             String selector = getlocator.getProperty(key);
             //enter text into the element using the selector
@@ -193,10 +210,27 @@ public class UtiliMethods {
 
     }
 
+    public void switchToNewPage() {
+        try{
+            Thread.sleep(5000);
+            List<Page> pages = page.context().pages();
+            System.out.println("Number of pages in the context: " + pages.size());
+            pages.get(pages.size() - 1).bringToFront();
+        }
+        catch (Exception e) {
+            System.out.println("Error while getting the page: " + e.getMessage());
+        }
+    }
+
+
+
     public void fileUpload(String key, String filePath, String elementName) {
         ExtentTest test = currentTest();
         try {
+            switchToNewPage();
+            waitForElement(key);
             FileChooser chooser = page.waitForFileChooser(() -> page.click(getlocator.getProperty(key)));
+            Thread.sleep(2000); // Wait for 2 seconds to ensure the file chooser is ready
             chooser.setFiles(Paths.get(filePath));
             logPass(test, "File uploaded successfully to element: " + elementName);
 
