@@ -56,12 +56,12 @@ public class Base {
 
         if (browserName.equalsIgnoreCase("chrome")) {
             br = getPlaywright().chromium().launch(new BrowserType.LaunchOptions()
-                    .setHeadless(false)
-                    .setArgs(java.util.List.of("--start-maximized")));
+                    .setHeadless(false));
+//                    .setArgs(java.util.List.of("--start-maximized")));
         } else if (browserName.equalsIgnoreCase("firefox")) {
             br = getPlaywright().firefox().launch(new BrowserType.LaunchOptions()
-                    .setHeadless(false)
-                    .setArgs(java.util.List.of("--start-maximized")));
+                    .setHeadless(false));
+//                    .setArgs(java.util.List.of("--start-maximized")));
         } else {
             getPlaywright().close();
             threadLocalPlaywright.remove();
